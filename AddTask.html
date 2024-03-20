@@ -1,0 +1,47 @@
+<form action="task">
+      
+    <h2> <b>Add new task</b></h2>
+ 
+     <br> <br> Task id :<input type="text" placeholder="Enter task id"> 
+     <br> <br> Task title :<input type="text" placeholder="Enter task title"> 
+   
+     <br> <br> Teacher Name :<input type="text" placeholder="Enter teacher name"> 
+    <br><br> 
+    <label for="tasks">Priority:</label>
+ 
+ <select name="tasks" id="tasks">
+   <option value="Low" aria-required="true">Low</option>
+   <option value="High">High</option>
+ 
+   <option value="Medium">Medium</option>
+ </select>
+ <br> <br> 
+ <br> <br>
+ <textarea name="tasks" id="" cols="23" rows="9" placeholder="Description"></textarea>
+  <br> <br>
+   <input type="submit" value="Add">
+ </form>
+ <br>
+    <hr>
+    <h2>View Tasks</h2>  
+    <table>
+      <thead>
+        <tr>
+          <th>Task ID</th>
+          <th>Task Title</th>
+          <th>Teacher</th>
+          <th>Priority</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Task Title 1</td>
+          <td>Teacher 1</td>
+          <td>Low</td>
+          <td><a href="edit-task.php?id=1">Edit</a> | <a href="delete-task.php?id=1">Delete</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
