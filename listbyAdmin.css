@@ -1,0 +1,26 @@
+td{
+    text-align: center;
+}
+.content-table {
+    border-collapse: collapse;
+    position
+}
+td,th{
+    padding: 5px;
+}
+tr:nth-child(even){
+    background-color: rgb(233, 226, 226);
+}
+tr:nth-child(odd){
+    background-color: white;
+}
+th{
+    background-color: orangered;
+}
+.content-table tbody tr{
+    border-bottom: 1 px solid #dddddd;
+}
+
+.content-table tbody tr :last-of-type{
+    border-bottom: 1 px solid orangered;
+}
