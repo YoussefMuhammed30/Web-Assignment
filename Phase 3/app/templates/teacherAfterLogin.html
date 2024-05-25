@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher{% endblock %}
+
+{% block links %}
+<li><a href="{% url 'logout' %}">BBB</a></li>
+{% endblock %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tasks</title>
+    <link rel="stylesheet" href="teacherAfterLogin.css">
+</head>
+<body>
+    <h2>All Tasks</h2>
+    <label for="priorityFilter">Filter by Priority:</label>
+    <select id="priorityFilter" onchange="filterTasks()">
+        <option value="all">All</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+    </select>
+
+    <ul id="taskList"></ul>
+
+    <div id="taskDetails">
+        <h2>Task Details</h2>
+        <p id="selectedTaskTitle"></p>
+        <p id="selectedTaskDescription"></p>
+        <p id="selectedTaskPriority"></p>
+        <p id="selectedTaskTeacher"></p>
+        <button id="markAsCompleteBtn" onclick="markTaskAsComplete()">Mark as Complete</button>
+    </div>
+
+    <div id="completedTasksLink">
+        <a href="completedTasks.html">Completed Tasks</a>
+    </div>
+
+    <script src="teacherAfterLogin.js"></script>
+</body>
+</html>

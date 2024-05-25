@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/task_form.css' %}" />
+{% endblock %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block links %}
+<li><a href="{% url 'adminAllTasks' %}">All Tasks</a></li>
+{% endblock %}
+
+{% block content %}
+<header>Add a new task</header>
+<div class="adding">
+  <form id="task-form" name="form" method="post" align="center"  enctype="multipart/form-data">
+    {% csrf_token %}
+    <br>
+    <div>
+      <label for="task name">Task Name</label>
+      <input id="name" type="text" name="name" />
+    </div>
+    <br>
+    <div>
+      <label for="assignee">Assignee</label>
+      <input id="assignee" type="text" name="assignee" />
+    </div>
+    <br>
+    <div>
+      <label for="Priority">Priority</label>
+      <input id="Priority" type="text" name="Priority" />
+    </div>
+    <br>
+    <div>
+      <label for="description">Description</label>
+      <input id="description" type="text" name="description" />
+    </div>
+    <br>
+    <br>
+    {% if form.errors %}
+        {% for field in form %}
+            {% for error in field.errors %}
+            <p class="error">{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+        <br>
+    {% endif %}
+
+    <div>
+      <input type="submit" value="Submit" />
+      <input type="reset" value="Reset" />
+    </div>
+  </form>
+</div>
+{% endblock %}

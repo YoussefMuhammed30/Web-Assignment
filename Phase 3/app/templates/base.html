@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/common.css' %}" />
+    <!-- {% block extra_css %}{% endblock %} -->
+    <title>{% block title %}{% endblock %} -School Task </title>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <a href="{% url 'home' %}">
+        <div class="logo">
+          <img src="{% static 'images/homepage-icon-png-2576.png' %}" alt="Logo">
+        </div>
+      </a>
+      <ul class="menuLink">
+        {% block links %}{% endblock %}
+        <li style="color: white">Hello, {{ user.first_name }}</li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+
+    <br />
+    <br />
+    <br />
+    {% block content %}{% endblock %}
+  </body>
+</html>

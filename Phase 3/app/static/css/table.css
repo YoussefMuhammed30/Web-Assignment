@@ -1,0 +1,51 @@
+
+header {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 30px;
+}
+
+table {
+  width: 80%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #333;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+table,
+th,
+td {
+  border: 1px solid #333;
+}
+
+td {
+  font-size: 18px;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+}
+
+table button {
+  background: #c0d6e8;
+  padding: 12px 30px;
+  border: none;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+table button:hover {
+  color: #fff;
+  background: #28a745;
+}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/adminAllTasks.css' %}" />
+{% endblock %}
+
+{% block title %}All Tasks{% endblock %}
+
+{% block links %}
+<li><a href="{% url 'add_task' %}">Add Task</a></li>
+{% endblock %}
+
+{% block content %}
+<header>{% if tasks.count > 0 %} All Tasks {% else %} No tasks available {% endif %}</header>
+<form id="search-form" class="find" action="#" method="post">
+  {% csrf_token %}
+  <input
+    id="searchQuery"
+    type="text"
+    class="searchInput"
+    name="search"
+    placeholder="Search..."
+  />
+  <select name="search_by" id="search_by" class="searchInput">
+    <option value="name">Name</option>
+    <option value="assignee">Assignee</option>
+    <option value="priority">Priority</option>
+  </select>
+  <button id="search-btn" class="searchBtn">Search</button>
+</form>
+
+{% if tasks.count > 0 %}
+<table>
+  <thead>
+    <tr>
+      <strong>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Assignee</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </strong>
+    </tr>
+  </thead>
+  {% for task in tasks %}
+    <tr>
+      <td>{{ task.id }}</td>
+      <td>{{ task.name }}</td>
+      <td>{{ task.assignee }}</td>
+      <td>{{ task.priority }}</td>
+      <td>{{ task.status }}</td>
+      <td>
+        <!-- <a href="{% url 'edit_task' task.id %}"><button>Edit</button></a>
+        <a href="{% url 'delete_task' task.id %}"><button>Delete</button></a> -->
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+{% else %}
+  <p class="center">No tasks available. <a href="{% url 'add_task' %}">Add a task</a>.</p>
+{% endif %}
+{% endblock %}
